@@ -1,0 +1,268 @@
+:root{
+  --bg: #0b0b0f;
+  --panel: #141414;
+  --text: #f3f3f5;
+  --muted: rgba(243,243,245,0.75);
+  --border: rgba(255,255,255,0.12);
+  --accent: #e50914;
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 450px at 10% 25%, rgba(229,9,20,0.25), transparent 60%),
+    radial-gradient(900px 450px at 70% 35%, rgba(120,120,255,0.12), transparent 60%),
+    var(--bg);
+}
+
+.container{
+  width: min(1100px, calc(100% - 40px));
+  margin: 24px auto 80px;
+}
+
+/* Header */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px 20px;
+  background: rgba(5,5,7,0.70);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Desktop: reference-like header layout */
+@media (min-width: 900px){
+  .header{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .search{
+    display: grid;
+    grid-template-columns: minmax(420px, 55%) max-content max-content;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.brand{
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+/* Search */
+.search{ width: 100%; }
+
+.search__input{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  outline: none;
+}
+
+.search__input:focus{
+  border-color: rgba(229,9,20,0.55);
+  box-shadow: 0 0 0 4px rgba(229,9,20,0.18);
+}
+
+.search__type{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.search__type label{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.btn--red{
+  background: var(--accent);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.btn--red:hover{ background: #ff0f1a; }
+
+.btn.is-active{
+  border-color: rgba(229,9,20,0.55);
+  box-shadow: 0 0 0 4px rgba(229,9,20,0.12);
+}
+
+/* Mobile: stack */
+@media (max-width: 899px){
+  .header{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .search{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .search__type{ width: 100%; }
+  .btn--red{ width: 100%; }
+}
+
+/* Hero */
+.hero{ padding: 26px 0 10px; }
+
+.hero h1{
+  margin: 0;
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -0.5px;
+}
+
+.hero p{
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+/* Status */
+.status{
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.status[data-type="error"]{
+  border-color: rgba(229,9,20,0.55);
+  background: rgba(229,9,20,0.12);
+  color: var(--text);
+}
+
+.status[data-type="success"]{
+  border-color: rgba(0,255,140,0.35);
+  background: rgba(0,255,140,0.10);
+  color: var(--text);
+}
+
+.hidden{ display: none; }
+
+.loading{
+  margin: 14px 0;
+  color: var(--muted);
+}
+
+/* Controls */
+.controls{
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 14px;
+  flex-wrap: wrap;
+}
+
+/* Sections */
+.section{ margin-top: 18px; }
+
+.section__title{
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--text);
+}
+
+/* Grid */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  gap: 18px;
+  justify-content: start;
+}
+
+/* Cards */
+.card{
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.card__imgWrap{
+  aspect-ratio: 4 / 3;
+  background: rgba(255,255,255,0.06);
+}
+
+.card__img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body{ padding: 14px; }
+
+.card__title{
+  font-size: 22px;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.card__meta{
+  font-size: 16px;
+  color: #cfcfcf;
+  margin: 0 0 10px;
+}
+
+/* movie description only (used in search results only) */
+.card__desc{
+  font-size: 14px;
+  line-height: 1.4;
+  color: #bdbdbd;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Person Top 3 list */
+.personTop__list{
+  margin: 6px 0 0;
+  padding-left: 22px;
+  color: #cfcfcf;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.personTop__list li{ margin: 4px 0; }

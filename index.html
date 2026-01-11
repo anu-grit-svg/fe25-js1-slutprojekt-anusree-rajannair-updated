@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Movie Database</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="brand">TMDB</div>
+
+      <!-- ✅ Wrap search in a form so Enter works + submit handler works -->
+      <form id="searchForm" class="search" autocomplete="off">
+        <input
+          id="searchInput"
+          class="search__input"
+          type="text"
+          placeholder="Search for a movie or person..."
+          autocomplete="off"
+        />
+
+        <div class="search__type">
+          <label>
+            <input type="radio" name="type" value="movie" checked />
+            Film
+          </label>
+          <label>
+            <input type="radio" name="type" value="person" />
+            Person
+          </label>
+        </div>
+
+        <button id="searchBtn" class="btn btn--red" type="submit">
+          Search
+        </button>
+      </form>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>The Movie Database</h1>
+        <p>Top rated, popular movies, and search — simple and clean.</p>
+      </section>
+
+      <!-- ✅ Status + Loading placeholders -->
+      <div id="status" class="status hidden"></div>
+      <div id="loading" class="loading hidden">Loading...</div>
+
+      <section class="controls">
+        <button id="topRatedBtn" class="btn is-active" type="button">
+          Top Rated (Top 10)
+        </button>
+        <button id="popularBtn" class="btn" type="button">
+          Popular (Top 10)
+        </button>
+      </section>
+
+      <div id="results"></div>
+    </main>
+
+    <!-- Libraries (global) -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/underscore@1.13.7/underscore-umd-min.js"></script>
+
+    <!-- ✅ App entry (module) -->
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
